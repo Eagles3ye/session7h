@@ -28,6 +28,12 @@ BOXC = {"ASIA": "#787b86", "LONDON": "#2962ff", "NEW YORK": "#089981"}
 DOTC = {"wick_hi": "#ff9800", "wick_lo": "#2962ff", "body_hi": "#9c27b0", "body_lo": "#089981"}
 
 
+def _ago(a: pd.Timestamp, b: pd.Timestamp) -> str:
+    s = max(int((a - b).total_seconds()), 0)
+    d, h, m = s // 86400, s % 86400 // 3600, s % 3600 // 60
+    return f"{d}d {h}h ago" if d else f"{h}h {m}m ago" if h else f"{m}m ago"
+
+
 def rgba(hex_: str, a: float) -> str:
     h = hex_.lstrip("#")
     return f"rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{a})"
@@ -199,7 +205,7 @@ cards = "".join(
 st.markdown(f'<div class="grid">{cards}</div>', unsafe_allow_html=True)
 if R.entries:
     e = R.entries[-1]
-    ago = ui._ago(now, T[e["i"]] + step)
+    ago = _ago(now, T[e["i"]] + step)
     col = COL["bull"] if "BUY" in e["kind"] else COL["bear"]
     st.markdown(f'<div class="grid3"><div class="card live"><div class="lbl">Latest entry signal</div>'
                 f'<div class="val" style="color:{col}">{ui.esc(e["kind"])} · {(T[e["i"]] + step).tz_convert(tz):%d %b %H:%M}</div>'
