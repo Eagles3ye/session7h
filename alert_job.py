@@ -7,7 +7,7 @@
 
 Environment: TWELVE_KEY (forex), TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 """
-from __future__ import annotations
+#from __future__ import annotations
 
 import argparse
 import csv
